@@ -933,7 +933,7 @@ async function dropDone(id,result){const x=get(id);if(!x||!await save(()=>upd(id
  const k=speaker(),t=k?maybe(k,DSAY[k][result==='got'?0:1]):'';if(V){V=null;$('sheet').close()}if(cur()==='start')ui.say=t;else ui.dsay=t;render();if(cur()==='drops'&&t)scrollTo(0,0);if(result==='got'&&cfg().fav)party(pinset()[2],true)}
 // Album: jedes Foto aus Trades, Verkäufen und Käufen, mit Value oder Preis in der Ecke
 const ALB={alle:(EN?'All':'Alle'),get:(EN?'Received':'Bekommen'),give:(EN?'Given':'Abgegeben'),sale:(EN?'Sold':'Verkauft'),buy:(EN?'Bought':'Gekauft')};
-const photos=()=>[...all('trade').flatMap(x=>['get','give'].flatMap(k=>(x[k]||[]).map(p=>[k,x,p,x.value]))),...all('sale').flatMap(x=>(x.items||[]).map(p=>['sale',x,p,x.price?eur(x.price,x.cur):''])),...all('buy').flatMap(x=>(x.items||[]).map(p=>['buy',x,p,paidFor(x)?eur(paidFor(x),x.cur):'']))].filter(a=>a[2].img).sort((a,b)=>byDate(a[1],b[1]));
+const photos=()=>[...all('trade').flatMap(x=>['get','give'].flatMap(k=>(x[k]||[]).map(p=>[k,x,p,x.value?'Value: '+x.value:'']))),...all('sale').flatMap(x=>(x.items||[]).map(p=>['sale',x,p,x.price?eur(x.price,x.cur):''])),...all('buy').flatMap(x=>(x.items||[]).map(p=>['buy',x,p,paidFor(x)?eur(paidFor(x),x.cur):'']))].filter(a=>a[2].img).sort((a,b)=>byDate(a[1],b[1]));
 // Abzeichen: [Tier, Titel, Stufen, aktueller Stand, Text zum Ziel]; wird immer frisch aus den Einträgen berechnet
 const days=(a,b)=>Math.round((day(b)-day(a))/864e5);
 const BADGE=[
